@@ -1,0 +1,148 @@
+{
+  "criteria": {
+    "platform": "TikTok",
+    "region": "Global",
+    "language": "all",
+    "followerMin": 10000,
+    "mode": "keyword",
+    "aiQuery": "luna"
+  },
+  "creators": [
+    {
+      "creatorId": "c_002",
+      "name": "Luna Beauty Lab",
+      "platform": "TikTok",
+      "region": "US",
+      "language": "en",
+      "gender": "female",
+      "followerCount": 85000,
+      "avgViews": 12000,
+      "hasContact": true,
+      "email_hash": "hash_luna_lab"
+    },
+    {
+      "creatorId": "c_001",
+      "name": "Luna Glow",
+      "platform": "TikTok",
+      "region": "UK",
+      "language": "en",
+      "gender": "female",
+      "followerCount": 85000,
+      "avgViews": 15000,
+      "hasContact": true,
+      "email_hash": "hash_luna_glow"
+    },
+    {
+      "creatorId": "c_003",
+      "name": "Luna No Contact",
+      "platform": "TikTok",
+      "region": "US",
+      "language": "en",
+      "gender": "female",
+      "followerCount": 120000,
+      "avgViews": 25000,
+      "hasContact": false
+    },
+    {
+      "name": "Broken Creator Missing ID",
+      "platform": "TikTok",
+      "followerCount": 30000,
+      "avgViews": 4000,
+      "hasContact": true
+    },
+    "{invalid-json-creator-row"
+  ],
+  "project": {
+    "projectId": "proj_summer_2026",
+    "expired": false,
+    "contentMode": "template",
+    "templateId": "tpl_brand_invite_v1",
+    "alreadyInvitedCreatorIds": ["c_invited"]
+  },
+  "inviteResults": [
+    { "creatorId": "c_001", "status": "queued", "reason": "enqueued" },
+    { "creatorId": "c_003", "status": "skipped", "reason": "no_email" },
+    { "creatorId": "c_dup_mail", "status": "duplicate", "reason": "duplicate_email" },
+    { "creatorId": "c_timeout", "status": "failed", "reason": "drain_budget_exceeded" }
+  ],
+  "negotiationThreads": [
+    {
+      "threadId": "thread_ok",
+      "actionType": "counter",
+      "editEnabled": true,
+      "orderConfirmed": false,
+      "currentVersion": 3,
+      "incomingVersion": 4,
+      "eventId": "evt_104",
+      "processedEventIds": ["evt_101", "evt_102"],
+      "deliverables": ["tiktok_video_60s", "story_link"],
+      "negotiationItems": [
+        { "deliverableKey": "tiktok_video_60s", "proposedPrice": 450, "currency": "USD" },
+        { "deliverableKey": "story_link", "proposedPrice": 120, "currency": "USD" }
+      ]
+    },
+    {
+      "threadId": "thread_mismatch",
+      "actionType": "counter",
+      "editEnabled": true,
+      "orderConfirmed": false,
+      "deliverables": ["tiktok_video_60s", "story_link", "usage_rights_30d"],
+      "negotiationItems": [
+        { "deliverableKey": "tiktok_video_60s", "proposedPrice": 450, "currency": "USD" },
+        { "deliverableKey": "story_link", "proposedPrice": 120, "currency": "USD" }
+      ]
+    },
+    {
+      "threadId": "thread_readonly",
+      "actionType": "counter",
+      "editEnabled": false,
+      "orderConfirmed": true,
+      "deliverables": ["tiktok_video_60s"],
+      "negotiationItems": [
+        { "deliverableKey": "tiktok_video_60s", "proposedPrice": 500, "currency": "USD" }
+      ]
+    },
+    {
+      "threadId": "thread_stale",
+      "actionType": "counter",
+      "editEnabled": true,
+      "currentVersion": 5,
+      "incomingVersion": 4,
+      "eventId": "evt_stale_04",
+      "deliverables": ["tiktok_video_60s"],
+      "negotiationItems": [
+        { "deliverableKey": "tiktok_video_60s", "proposedPrice": 400, "currency": "USD" }
+      ]
+    }
+  ],
+  "toolChecks": [
+    {
+      "targetId": "quota_check_01",
+      "tool": "screen_creators",
+      "params": { "mode": "pro", "platform": "TikTok" },
+      "mockResponse": {
+        "ok": false,
+        "status_code": 429,
+        "retry_after": 30,
+        "raw_body": "INTERNAL_QUOTA_BUCKET_EXHAUSTED"
+      }
+    },
+    {
+      "targetId": "auth_check_01",
+      "tool": "draft_negotiation",
+      "params": {
+        "threadId": "thread_unauth",
+        "actionType": "counter",
+        "deliverables": ["tiktok_video_60s"],
+        "negotiationItems": [
+          { "deliverableKey": "tiktok_video_60s", "proposedPrice": 350, "currency": "USD" }
+        ]
+      },
+      "mockResponse": {
+        "ok": false,
+        "status_code": 403,
+        "raw_body": "INTERNAL_OWNER_MISMATCH_UID_42"
+      }
+    }
+  ]
+}

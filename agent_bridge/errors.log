@@ -1,0 +1,4 @@
+[缺字段] target=creator_row_3 | 达人记录缺少必填字段: creatorId
+[JSON 解析失败] target=creator_row_4 | JSON 格式无效（line=1, col=2），已跳过该条记录
+[429] target=quota_check_01 | 配额预检超限（Retry-After=30s），未扣积分
+[401/403] target=auth_check_01 | 认证或归属权限校验失败（HTTP 403），上游正文已脱敏隔离
